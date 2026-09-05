@@ -28,7 +28,7 @@ export default function Contact() {
             {/* ————— Studio details ————— */}
             <div className="md:col-span-4">
               <Reveal>
-                <p className="text-[10px] uppercase tracking-[0.26em] text-bronze">The studio</p>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-clay">The studio</p>
                 <ul className="mt-8 space-y-8">
                   <li>
                     <p className="text-[10px] uppercase tracking-[0.22em] text-muted">Email</p>
@@ -82,7 +82,7 @@ export default function Contact() {
       </section>
 
       {/* ————— Marquee of what we do ————— */}
-      <div className="border-y border-line bg-tint">
+      <div className="border-y border-clay/25 bg-clay/[0.07]">
         <Eyebrow className="sr-only">Disciplines</Eyebrow>
         <Marquee
           items={["Event planning", "Event styling", "Interior decoration", "Event production"]}

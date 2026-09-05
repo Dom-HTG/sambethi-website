@@ -55,7 +55,7 @@ export default function Project() {
                 <Reveal delay={140}>
                   <h1 className="serif mt-6 text-[clamp(2.8rem,6vw,5.2rem)] font-light leading-[1.05] tracking-[-0.015em]">
                     {project.title}
-                    <span className="text-bronze">.</span>
+                    <span className="text-clay">.</span>
                   </h1>
                   <p className="mt-4 text-sm uppercase tracking-[0.2em] text-muted">{project.subtitle}</p>
                 </Reveal>
@@ -113,7 +113,7 @@ export default function Project() {
             <div className="grid gap-8 md:grid-cols-12">
               <div className="md:col-span-3">
                 <Reveal>
-                  <p className="text-[10px] uppercase tracking-[0.26em] text-bronze">The project</p>
+                  <p className="text-[10px] uppercase tracking-[0.26em] text-clay">The project</p>
                 </Reveal>
               </div>
               <div className="md:col-span-8 md:col-start-5">
@@ -176,7 +176,7 @@ export default function Project() {
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-8">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.26em] text-bronze">Next project</p>
+                  <p className="text-[10px] uppercase tracking-[0.26em] text-clay">Next project</p>
                   <p className="serif mt-4 text-[clamp(1.8rem,4vw,3.2rem)] font-light leading-tight tracking-[-0.01em]">
                     <Link to={`/work/${next.slug}`} className="transition-colors duration-300 hover:text-bronze-deep">
                       {next.title}

@@ -143,7 +143,7 @@ function Nav() {
               >
                 <Link to={item.to} className="group flex items-baseline gap-5 py-1.5">
                   <span className="text-[10px] uppercase tracking-[0.25em] text-bone-muted">0{i + 1}</span>
-                  <span className="serif text-[clamp(2.4rem,9vw,4rem)] font-light leading-tight tracking-[-0.01em] text-bone transition-colors duration-300 group-hover:text-bronze">
+                  <span className="serif text-[clamp(2.4rem,9vw,4rem)] font-light leading-tight tracking-[-0.01em] text-bone transition-colors duration-300 group-hover:text-clay">
                     {item.label}
                   </span>
                 </Link>
@@ -191,7 +191,7 @@ function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[11px] uppercase tracking-[0.22em] text-bone-muted transition-colors duration-300 hover:text-bone"
+                    className="text-[11px] uppercase tracking-[0.22em] text-bone-muted transition-colors duration-300 hover:text-clay"
                   >
                     {s.label}
                   </a>
@@ -205,7 +205,7 @@ function Footer() {
             <ul className="mt-5 space-y-3">
               {[{ label: "Home", to: "/" }, ...nav].map((item) => (
                 <li key={item.label}>
-                  <Link to={item.to} className="text-sm transition-colors duration-300 hover:text-bronze">
+                  <Link to={item.to} className="text-sm transition-colors duration-300 hover:text-clay">
                     {item.label}
                   </Link>
                 </li>
@@ -230,12 +230,12 @@ function Footer() {
             <p className="text-[10px] uppercase tracking-[0.26em] text-bone-muted">Studio</p>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed">
               <li>
-                <a href={`mailto:${site.email}`} className="transition-colors duration-300 hover:text-bronze">
+                <a href={`mailto:${site.email}`} className="transition-colors duration-300 hover:text-clay">
                   {site.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors duration-300 hover:text-bronze">
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors duration-300 hover:text-clay">
                   {site.phone}
                 </a>
               </li>

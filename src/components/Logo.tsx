@@ -30,7 +30,7 @@ export function Wordmark({
     <span
       className={`serif font-normal tracking-[-0.01em] ${onDark ? "text-bone" : "text-ink"} ${sizes} ${className}`}
     >
-      Sambethi<span className="text-bronze">.</span>
+      Sambethi<span className="text-clay">.</span>
     </span>
   );
 }

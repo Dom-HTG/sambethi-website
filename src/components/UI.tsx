@@ -8,9 +8,9 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[1400px] px-5 md:px-10 ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children, className = "", tone = "bronze" }: { children: ReactNode; className?: string; tone?: "bronze" | "light" }) {
-  const label = tone === "light" ? "text-bone/85" : "text-bronze";
-  const rule = tone === "light" ? "bg-bone/40" : "bg-bronze/50";
+export function Eyebrow({ children, className = "", tone = "warm" }: { children: ReactNode; className?: string; tone?: "warm" | "light" }) {
+  const label = tone === "light" ? "text-bone/85" : "text-clay";
+  const rule = tone === "light" ? "bg-bone/40" : "bg-clay/60";
   return (
     <p className={`flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.26em] ${label} ${className}`}>
       <span aria-hidden className={`h-px w-8 ${rule}`} />
@@ -45,8 +45,8 @@ type PillProps = {
 /** Rounded pill link — the site's primary button language. */
 export function Pill({ to, children, variant = "dark", size = "md", className = "" }: PillProps) {
   const variants = {
-    dark: "bg-ink text-paper hover:bg-bronze-deep",
-    paper: "bg-paper text-ink hover:bg-bronze hover:text-paper",
+    dark: "bg-ink text-paper hover:bg-clay",
+    paper: "bg-paper text-ink hover:bg-clay hover:text-paper",
     outline: "border border-ink/25 text-ink hover:bg-ink hover:text-paper hover:border-ink",
   }[variant];
   const sizes = {
@@ -135,7 +135,7 @@ export function CtaBanner({
   sub?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-espresso text-bone">
+    <section className="relative overflow-hidden border-t border-clay/50 bg-espresso text-bone">
       <LogoMark
         mono
         className="pointer-events-none absolute -bottom-12 -right-12 hidden h-80 w-80 opacity-[0.06] lg:block"

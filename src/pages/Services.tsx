@@ -54,7 +54,7 @@ export default function Services() {
                   }
                 >
                   <Reveal delay={flip ? 0 : 100}>
-                    <p className="text-[10px] uppercase tracking-[0.26em] text-bronze">{s.no} — Discipline</p>
+                    <p className="text-[10px] uppercase tracking-[0.26em] text-clay">{s.no} — Discipline</p>
                     <h2 className="serif mt-4 text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-[1.08] tracking-[-0.015em]">
                       {s.title}
                     </h2>

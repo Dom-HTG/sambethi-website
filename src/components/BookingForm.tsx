@@ -191,7 +191,7 @@ export function BookingForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate>
-          <p className="text-[10px] uppercase tracking-[0.26em] text-bronze">Booking request</p>
+          <p className="text-[10px] uppercase tracking-[0.26em] text-clay">Booking request</p>
 
           {/* ————— Progress ————— */}
           <ol className="mt-5 flex items-center gap-4 border-b border-line pb-6">
@@ -293,7 +293,7 @@ export function BookingForm() {
                           aria-pressed={on}
                           className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ${
                             on
-                              ? "border-bronze bg-bronze/10 text-bronze-deep"
+                              ? "border-clay bg-clay/10 text-clay"
                               : "border-ink/20 text-muted hover:border-ink/50 hover:text-ink"
                           }`}
                         >
@@ -395,7 +395,7 @@ export function BookingForm() {
             )}
             <button
               type="submit"
-              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-paper transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-bronze-deep active:scale-[0.97]"
+              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-paper transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-clay active:scale-[0.97]"
             >
               <span>{step === 2 ? "Send booking request" : "Continue"}</span>
               <Arrow className="w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

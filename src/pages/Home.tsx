@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { Arrow, Container, CtaBanner, Eyebrow, Pill, TextLink } from "../components/UI";
 import { Marquee, Reveal } from "../components/Motion";
@@ -73,6 +75,23 @@ export default function Home() {
   const featured = projects.filter((p) => p.featured).slice(0, 3);
   const [lead, ...rest] = testimonials;
 
+  // Hover-peek: a small photo of the discipline follows the cursor over the service list.
+  const PEEK_W = 240;
+  const PEEK_H = 300;
+  const listRef = useRef<HTMLDivElement>(null);
+  const [peek, setPeek] = useState({ x: 0, y: 0, i: 0, on: false });
+  const [reduced] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  function handlePeekMove(e: ReactMouseEvent) {
+    const el = listRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = Math.min(Math.max(e.clientX - rect.left + 28, 0), rect.width - PEEK_W);
+    const y = Math.min(Math.max(e.clientY - rect.top - PEEK_H / 2, 0), rect.height - PEEK_H);
+    setPeek((p) => ({ ...p, x, y, on: true }));
+  }
+
   return (
     <>
       {/* ————— Hero ————— */}
@@ -86,7 +105,7 @@ export default function Home() {
               <Reveal delay={80}>
                 <h1 className="serif mt-8 text-[clamp(2.9rem,7vw,5.9rem)] font-light leading-[1.04] tracking-[-0.015em]">
                   Occasions composed, rooms that <em className="italic">linger</em>
-                  <span className="text-bronze">.</span>
+                  <span className="text-clay">.</span>
                 </h1>
               </Reveal>
               <Reveal delay={180}>
@@ -144,7 +163,7 @@ export default function Home() {
       </section>
 
       {/* ————— Marquee band ————— */}
-      <Marquee items={marqueeItems} className="border-y border-line py-6 md:py-7" />
+      <Marquee items={marqueeItems} className="border-y border-clay/25 bg-clay/[0.07] py-6 md:py-7" />
 
       {/* ————— Manifesto ————— */}
       <section className="py-24 md:py-36">
@@ -183,7 +202,7 @@ export default function Home() {
           <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-28 md:grid-cols-4">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 80}>
-                <div className="border-t border-line pt-6">
+                <div className="border-t border-clay/30 pt-6">
                   <p className="serif text-5xl font-light tracking-[-0.02em] text-clay md:text-6xl">{s.value}</p>
                   <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-muted">{s.label}</p>
                 </div>
@@ -194,13 +213,13 @@ export default function Home() {
       </section>
 
       {/* ————— Services preview ————— */}
-      <section className="bg-tint py-24 md:py-36">
+      <section className="py-24 md:py-36">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
               <Eyebrow>What we do</Eyebrow>
               <h2 className="serif mt-7 max-w-[18ch] text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-[1.08] tracking-[-0.015em]">
-                Four disciplines, one standard of care.
+                Four disciplines, one <em className="italic">standard of care.</em>
               </h2>
             </Reveal>
             <Reveal delay={120}>
@@ -210,32 +229,62 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <ul className="mt-16 md:mt-20">
-            {services.map((s, i) => (
-              <li key={s.id}>
-                <Reveal delay={(i % 2) * 80}>
-                  <Link
-                    to={`/services#${s.id}`}
-                    className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-3 border-t border-ink/10 py-9 transition-colors duration-500 md:py-12"
-                  >
-                    <span className="col-span-2 text-[11px] font-medium tracking-[0.2em] text-bronze md:col-span-1">
-                      {s.no}
-                    </span>
-                    <span className="serif col-span-10 text-[clamp(1.8rem,3.4vw,3rem)] font-light leading-tight tracking-[-0.01em] transition-colors duration-500 group-hover:text-bronze-deep md:col-span-4">
-                      {s.title}
-                    </span>
-                    <span className="col-span-12 leading-relaxed text-muted md:col-span-5 md:col-start-7">
-                      {s.short}
-                    </span>
-                    <span className="col-span-12 flex justify-end md:col-span-1 md:col-start-12">
-                    <Arrow className="w-4 text-ink transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
-            <li aria-hidden className="border-t border-ink/10" />
-          </ul>
+          <div
+            ref={listRef}
+            onMouseMove={reduced ? undefined : handlePeekMove}
+            onMouseLeave={reduced ? undefined : () => setPeek((p) => ({ ...p, on: false }))}
+            className="relative mt-16 border-b border-line md:mt-20"
+          >
+            <ul>
+              {services.map((s, i) => (
+                <li key={s.id}>
+                  <Reveal delay={(i % 2) * 60}>
+                    <Link
+                      to={`/services#${s.id}`}
+                      onMouseEnter={() => setPeek((p) => ({ ...p, i }))}
+                      className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-t border-line py-9 md:py-12"
+                    >
+                      <span className="col-span-2 text-[11px] tracking-[0.2em] text-clay md:col-span-1">
+                        {s.no}
+                      </span>
+                      <span className="serif col-span-10 text-[clamp(2rem,4vw,3.2rem)] font-light leading-tight tracking-[-0.01em] transition-colors duration-500 group-hover:text-clay md:col-span-5">
+                        {s.title}
+                      </span>
+                      <span className="col-span-12 leading-relaxed text-muted md:col-span-4 md:col-start-8">
+                        {s.short}
+                      </span>
+                      <span className="col-span-12 flex justify-end md:col-span-1 md:col-start-12">
+                        <Arrow className="w-4 translate-x-0 text-clay opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:opacity-100" />
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+
+            {/* Floating hover preview — desktop only, skipped under reduced motion */}
+            {!reduced ? (
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute left-0 top-0 z-10 hidden aspect-[4/5] w-[240px] transition-[transform,opacity] duration-300 ease-out lg:block ${
+                  peek.on ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ transform: `translate(${peek.x}px, ${peek.y}px)` }}
+              >
+                {services.map((s, i) => (
+                  <img
+                    key={s.id}
+                    src={s.image}
+                    alt=""
+                    loading="lazy"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                      peek.i === i ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
         </Container>
       </section>
 
