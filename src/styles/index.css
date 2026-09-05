@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* ————— Sambethi design tokens ————— */
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-weight-light: 350;
+
+  --color-paper: #faf7f0;
+  --color-tint: #f3ede0;
+  --color-sand: #e1d4bc;
+  --color-line: #e4dac7;
+
+  --color-ink: #262119;
+  --color-muted: #776c5d;
+  --color-espresso: #211d16;
+  --color-bone: #ece5d4;
+  --color-bone-muted: #a89d87;
+
+  --color-bronze: #8a6b41;
+  --color-bronze-deep: #6e5530;
+  --color-clay: #9f5a2a;
+  --color-err: #9c4028;
+}
+
+/* ————— Base ————— */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-clay);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+/* One highlighted word per display heading — the clay accent */
+.serif em {
+  color: var(--color-clay);
+}
+
+/* Film-grain texture — fixed, never repainted by scroll */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ————— Scroll reveal ————— */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ————— Marquee ————— */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scroll cue — animated hairline under the hero image */
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--color-line);
+}
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 40%;
+  background: var(--color-bronze);
+  animation: scrollcue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scrollcue {
+  from {
+    transform: translateY(-110%);
+  }
+  55%,
+  to {
+    transform: translateY(270%);
+  }
+}
+
+/* ————— Form fields ————— */
+.lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  padding: 0.8rem 0;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.field::placeholder {
+  color: var(--color-muted);
+  opacity: 0.75;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-bronze);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-err);
+}
+select.field {
+  cursor: pointer;
+}
+
+/* Hairline link that draws in from the left */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left 100%;
+  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+a:hover .link-draw,
+.group:hover .link-draw {
+  background-size: 100% 1px;
+}
+
+/* ————— Reduced motion ————— */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .marquee-track,
+  .scroll-line::after {
+    animation: none;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
