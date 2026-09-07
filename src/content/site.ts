@@ -9,8 +9,7 @@ export const site = {
   note: "We reply to every inquiry within two working days.",
   socials: [
     { label: "Instagram", href: "https://instagram.com/sambethi" },
-    { label: "Pinterest", href: "https://pinterest.com/sambethi" },
-    { label: "LinkedIn", href: "https://linkedin.com/company/sambethi" },
+    { label: "Facebook", href: "https://facebook.com/sambethi" },
   ],
 };
 

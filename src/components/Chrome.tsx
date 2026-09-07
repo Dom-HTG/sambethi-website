@@ -61,9 +61,9 @@ function Nav() {
             scrolled ? "border-b border-line/80 bg-paper/85 backdrop-blur-md" : "border-b border-transparent bg-transparent"
           }`}
         >
-          <Container className="flex h-16 items-center justify-between md:h-[76px]">
-            <Link to="/" aria-label="Sambethi — home" className="group flex items-center gap-2.5 transition-opacity duration-300 hover:opacity-70">
-              <LogoMark className="h-6 w-6 shrink-0" />
+          <Container className="flex h-20 items-center justify-between md:h-[88px]">
+            <Link to="/" aria-label="Sambethi — home" className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-70">
+              <LogoMark className="h-12 w-12 shrink-0 md:h-[72px] md:w-[72px]" />
               <Wordmark />
             </Link>
 
@@ -114,9 +114,9 @@ function Nav() {
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <Container className="flex h-16 items-center justify-between">
-          <span className="flex items-center gap-2.5">
-            <LogoMark className="h-6 w-6 shrink-0" />
+        <Container className="flex h-20 items-center justify-between md:h-[88px]">
+          <span className="flex items-center gap-3">
+            <LogoMark className="h-12 w-12 shrink-0 md:h-[72px] md:w-[72px]" />
             <Wordmark onDark />
           </span>
           <button
@@ -184,16 +184,28 @@ function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-bone-muted">
               A Lagos studio composing occasions, styling celebrations and finishing homes — since 2015.
             </p>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="mt-8 flex items-center gap-5">
               {site.socials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[11px] uppercase tracking-[0.22em] text-bone-muted transition-colors duration-300 hover:text-clay"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="inline-flex items-center justify-center text-bone-muted transition-colors duration-300 hover:text-clay"
                   >
-                    {s.label}
+                    {s.label === "Facebook" ? (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[19px] w-[19px]" aria-hidden>
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[19px] w-[19px]" aria-hidden>
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                        <circle cx="12" cy="12" r="4.2" />
+                        <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+                      </svg>
+                    )}
                   </a>
                 </li>
               ))}

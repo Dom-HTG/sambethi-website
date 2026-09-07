@@ -25,7 +25,7 @@ export function Wordmark({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const sizes = { md: "text-[1.4rem]", lg: "text-[1.9rem]" }[size];
+  const sizes = { md: "text-[2rem] md:text-[3.1rem]", lg: "text-[1.9rem]" }[size];
   return (
     <span
       className={`serif font-normal tracking-[-0.01em] ${onDark ? "text-bone" : "text-ink"} ${sizes} ${className}`}

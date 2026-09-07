@@ -95,9 +95,9 @@ export default function Home() {
   return (
     <>
       {/* ————— Hero ————— */}
-      <section className="pt-32 md:pt-40">
+      <section className="pb-16 pt-28 md:pb-24 md:pt-32">
         <Container>
-          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               <Reveal>
                 <Eyebrow>Event planning · Event styling · Interior decoration — Lagos</Eyebrow>
@@ -120,37 +120,15 @@ export default function Home() {
                   <TextLink to="/work">See the work</TextLink>
                 </div>
               </Reveal>
-              <Reveal delay={340}>
-                <dl className="mt-16 flex flex-wrap gap-x-10 gap-y-3 border-t border-line pt-6 text-[10px] uppercase tracking-[0.22em] text-muted">
-                  <div className="flex items-baseline gap-2">
-                    <dt>Est.</dt>
-                    <dd className="serif text-sm normal-case tracking-normal text-ink">2015</dd>
-                  </div>
-                  <div className="flex items-baseline gap-2">
-                    <dt>Studio</dt>
-                    <dd className="serif text-sm normal-case tracking-normal text-ink">Lekki, Lagos</dd>
-                  </div>
-                  <div className="flex items-baseline gap-2">
-                    <dt>Also working</dt>
-                    <dd className="serif text-sm normal-case tracking-normal text-ink">Accra · London · New York</dd>
-                  </div>
-                </dl>
-              </Reveal>
             </div>
             <Reveal delay={200} className="lg:col-span-4 lg:col-start-9">
-              <div className="relative lg:mb-10">
+              <div>
                 <Frame
                   src={pic("sambethi-hero", 1400, 1750)}
                   alt="Reception tablescape styled by Sambethi"
                   caption="A Sambethi tablescape — detail, 2025"
                   ratio="aspect-[3/4]"
                   eager
-                />
-                <Frame
-                  src={pic("sambethi-detail", 1000, 1000)}
-                  alt="Close detail of a Sambethi table setting"
-                  ratio="aspect-square"
-                  className="absolute -top-10 right-0 hidden w-[58%] lg:block"
                 />
                 <div className="mt-12 hidden items-center gap-4 lg:flex">
                   <span className="text-[10px] uppercase tracking-[0.25em] text-muted">Scroll</span>
