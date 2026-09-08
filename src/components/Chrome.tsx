@@ -61,9 +61,9 @@ function Nav() {
             scrolled ? "border-b border-line/80 bg-paper/85 backdrop-blur-md" : "border-b border-transparent bg-transparent"
           }`}
         >
-          <Container className="flex h-20 items-center justify-between md:h-[88px]">
-            <Link to="/" aria-label="Sambethi — home" className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-70">
-              <LogoMark className="h-12 w-12 shrink-0 md:h-[72px] md:w-[72px]" />
+          <Container className="flex h-16 items-center justify-between md:h-20">
+            <Link to="/" aria-label="Sambethi — home" className="group flex items-center gap-2.5 transition-opacity duration-300 hover:opacity-70">
+              <LogoMark className="h-9 w-9 shrink-0 md:h-12 md:w-12" />
               <Wordmark />
             </Link>
 
@@ -114,9 +114,9 @@ function Nav() {
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <Container className="flex h-20 items-center justify-between md:h-[88px]">
-          <span className="flex items-center gap-3">
-            <LogoMark className="h-12 w-12 shrink-0 md:h-[72px] md:w-[72px]" />
+        <Container className="flex h-16 items-center justify-between md:h-20">
+          <span className="flex items-center gap-2.5">
+            <LogoMark className="h-9 w-9 shrink-0 md:h-12 md:w-12" />
             <Wordmark onDark />
           </span>
           <button
