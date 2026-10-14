@@ -6,7 +6,7 @@ import { pageTitle, usePageMeta } from "../lib/meta";
 export default function Contact() {
   usePageMeta(
     pageTitle("Contact"),
-    "Start a project with Sambethi — event planning, styling, interior decoration and production in Lagos."
+    "Start a project with Sambethi — event planning, decoration, corporate events and printing in Lagos."
   );
 
   return (
@@ -18,7 +18,7 @@ export default function Contact() {
             Start a <em className="italic">project.</em>
           </>
         }
-        lead="Tell us about the occasion or the room you have in mind. The more specific, the better — dates, guest counts and half-formed ideas are all welcome."
+        lead="Tell us about the occasion you have in mind. The more specific the better — dates, guest counts and half-formed ideas are all welcome."
       />
 
       <section className="pb-24 md:pb-32">
@@ -35,7 +35,7 @@ export default function Contact() {
       <div className="border-y border-clay/25 bg-clay/[0.07]">
         <Eyebrow className="sr-only">Disciplines</Eyebrow>
         <Marquee
-          items={["Event planning", "Event styling", "Interior decoration", "Event production"]}
+          items={["Event planning", "Event decoration", "Corporate events", "Corporate printing"]}
           className="py-7"
         />
       </div>

@@ -3,9 +3,9 @@
  *
  * Every photograph on the site resolves through `pic(seed, w, h)`. Seeds are
  * stable per subject — the same seed always returns the same image — and each
- * seed below is mapped to a themed stock photo (interiors, event settings,
- * venues and portraits). To ship your own photography later, repoint the seed
- * keys at local assets in one place:
+ * seed below is mapped to a themed stock photo (events, celebrations, print
+ * and venues). To ship your own photography later, repoint the seed keys at
+ * local assets in one place:
  *
  *   const real = {
  *     "adeyemi-okafor-cover": "/src/assets/work/adeyemi-okafor/cover.jpg",
@@ -18,13 +18,13 @@
 
 /** Unsplash photo ids, keyed by the site's stable seed names. */
 const stock: Record<string, string> = {
-  // ————— Studio & services —————
-  "sambethi-hero": "1519225421980-715cb0215aed", // reception tablescape, styled
-  "sambethi-founder": "1573496359142-b8d87734a5a2", // founder portrait
-  "svc-planning": "1470337458703-46ad1756a187", // planning a dinner over drinks
-  "svc-styling": "1523438885200-e635ba2c371e", // florist arranging stems
-  "svc-interiors": "1586023492125-27b2c045efd7", // finished living room
-  "svc-production": "1531482615713-2afd69097998", // crew at work on site
+  // ————— House & services —————
+  "sambethi-hero": "1519225421980-715cb0215aed", // reception tablescape, decorated
+  "sambethi-workshop": "1531482615713-2afd69097998", // crew at work on site
+  "svc-planning": "1470337458703-46ad1756a187", // planning an event over drinks
+  "svc-decoration": "1523438885200-e635ba2c371e", // florist arranging stems
+  "svc-corporate": "1497366754035-f200968a6e72", // conference session room
+  "svc-printing": "1555041469-a586c61ea9bc", // printed items staged
 
   // ————— 01 · Adéyẹmí × Okáfor — a two-day Lagos wedding —————
   "adeyemi-okafor-cover": "1519167758481-83f550bb49b3", // wedding reception room
@@ -32,37 +32,36 @@ const stock: Record<string, string> = {
   "adeyemi-okafor-2": "1465495976277-4387d4b0b4c6", // long-table dinner by candlelight
   "adeyemi-okafor-3": "1464366400600-7168b8af9bc3", // garden brunch table
 
-  // ————— 02 · The Eko Residence — family home, finished —————
-  "eko-residence-cover": "1600585154340-be6161a56a0c", // living room, finished
-  "eko-residence-1": "1600210491369-e753d80a41f3", // hall & stair
-  "eko-residence-2": "1556911220-bff31c812dba", // kitchen corner
-  "eko-residence-3": "1600607687920-4e2a09cf159d", // house at dusk
+  // ————— 02 · Ọlá & Túndé — traditional engagement —————
+  "olamide-tunde-cover": "1511795409834-ef04bbd61622", // garden dressed for a ceremony
+  "olamide-tunde-1": "1478146896981-b80fe463b330", // long table in the garden
+  "olamide-tunde-2": "1529636798458-92182e662485", // guests, mid-celebration
 
-  // ————— 03 · Ona Gallery — Summer Salon —————
-  "ona-gallery-cover": "1584622650111-993a426fbf0a", // dinner beneath artwork
-  "ona-gallery-1": "1514933651103-005eec06c04b", // single long table
-  "ona-gallery-2": "1555396273-367ea4eb4db5", // lighting over the hall
+  // ————— 03 · Bose at Seventy — a milestone birthday —————
+  "bose-at-seventy-cover": "1514525253161-7a46d19cd819", // the dance floor under light
+  "bose-at-seventy-1": "1584622650111-993a426fbf0a", // dressed dining room
+  "bose-at-seventy-2": "1514933651103-005eec06c04b", // single long table
+  "bose-at-seventy-3": "1520854221256-17451cc331bf", // fireside evening
 
-  // ————— 04 · Ile Iyanu — 70th birthday soirée —————
-  "ile-iyanu-cover": "1511795409834-ef04bbd61622", // garden party under lights
-  "ile-iyanu-1": "1478146896981-b80fe463b330", // long table in the garden
-  "ile-iyanu-2": "1529636798458-92182e662485", // guests, mid-celebration
-  "ile-iyanu-3": "1514525253161-7a46d19cd819", // the dance floor at eleven
+  // ————— 04 · Aurora Group — end-of-year gala —————
+  "aurora-year-end-cover": "1517502884422-41eaead166d4", // the main room, ready
+  "aurora-year-end-1": "1583847268964-b28dc8f51f92", // stage and lighting
+  "aurora-year-end-2": "1493663284031-b7e3aefcae8e", // lounge corner
 
-  // ————— 05 · Mosaic House Retreat — founders on the lagoon —————
-  "mosaic-retreat-cover": "1497366754035-f200968a6e72", // morning session room
-  "mosaic-retreat-1": "1517502884422-41eaead166d4", // the main deck, ready
-  "mosaic-retreat-2": "1520854221256-17451cc331bf", // fireside evening
+  // ————— 05 · Lagos Founders' Summit — conference —————
+  "lagos-founders-summit-cover": "1507525428034-b723cf961d3e", // set for the day
+  "lagos-founders-summit-1": "1519046904884-53103b34b206", // delegates arriving
+  "lagos-founders-summit-2": "1414235077428-338989a2e8c0", // session in progress
 
-  // ————— 06 · Tolu & Chidera — coastal celebration at Ilashe —————
-  "tolu-chidera-cover": "1507525428034-b723cf961d3e", // the shore, set for the day
-  "tolu-chidera-1": "1519046904884-53103b34b206", // ceremony at low tide
-  "tolu-chidera-2": "1414235077428-338989a2e8c0", // dinner as the light drops
+  // ————— 06 · Yewande's Baby Shower —————
+  "yewande-baby-shower-cover": "1523438885200-e635ba2c371e", // soft floral styling
+  "yewande-baby-shower-1": "1464366400600-7168b8af9bc3", // styled table
+  "yewande-baby-shower-2": "1511795409834-ef04bbd61622", // garden under light
 
-  // ————— 07 · Kiln & Palm — showroom launch —————
-  "kiln-palm-cover": "1555041469-a586c61ea9bc", // showroom staged
-  "kiln-palm-1": "1493663284031-b7e3aefcae8e", // vignette — the lounge
-  "kiln-palm-2": "1583847268964-b28dc8f51f92", // launch evening, second night
+  // ————— 07 · A Celebration of Life —————
+  "celebration-of-life-cover": "1586023492125-27b2c045efd7", // a quiet, dressed room
+  "celebration-of-life-1": "1584622650111-993a426fbf0a", // floral dedication
+  "celebration-of-life-2": "1519710164239-da123dc03ef4", // a moment of reflection
 };
 
 /** Themed stock photo, cropped to the requested dimensions. */

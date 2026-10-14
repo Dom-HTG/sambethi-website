@@ -7,53 +7,53 @@ import { pic } from "../content/images";
 const principles = [
   {
     no: "01",
-    title: "Hospitality before spectacle",
-    text: "The room serves the guest, not the camera. We design for the person who is tired, or shy, or quietly overwhelmed — and the celebration takes care of itself.",
+    title: "Our word is our bond",
+    text: "What we promise on paper, we deliver in person. The quotation is the plan, the plan is the promise, and the day is judged against both.",
   },
   {
     no: "02",
-    title: "Rooms keep their own rhythm",
-    text: "A space should move like good conversation: places to gather, places to rest, and nothing competing for attention all at once.",
+    title: "The extra mile, always",
+    text: "Our slogan is a working instruction. We arrive early, we stay late, and we fix the thing nobody asked us to fix — because that is the difference clients remember.",
   },
   {
     no: "03",
-    title: "Detail is a discipline",
-    text: "Napkin folds and junction boxes are the same job. Nothing is too small to plan, because guests feel everything they cannot name.",
+    title: "One roof, two crafts",
+    text: "We print and we decorate. Invitations, souvenirs and programmes are made by the same house that dresses the room, so everything an event touches feels of a piece.",
   },
   {
     no: "04",
-    title: "Local hands, global standards",
-    text: "Our makers are in Lagos — weavers, ceramicists, carpenters, caterers. Our standards travel: a Sambethi room could sit in Lekki, Accra or Mayfair and still feel at home.",
+    title: "Service that listens",
+    text: "We ask first and recommend second. From your first enquiry to the final setup we communicate clearly, respond promptly and stay honest about what we can deliver.",
   },
 ];
 
 const process = [
   {
     no: "01",
-    title: "Listen",
-    text: "We begin with questions, not moodboards: who is coming, what should they remember, and what should they be able to forget.",
+    title: "Get in touch",
+    text: "Call or WhatsApp us on 0802 329 1756. We listen carefully, understand your event, and talk through the decoration and coordination options open to you.",
   },
   {
     no: "02",
-    title: "Imagine",
-    text: "One shared image of the feeling you want — then the concept, the palette and the plan that will make it real.",
+    title: "Discuss & quote",
+    text: "We agree the scope and send a clear quotation — covering availability, pricing, delivery and installation, with no surprises added later.",
   },
   {
     no: "03",
-    title: "Craft",
-    text: "Budget, vendors, fabrics, logistics. The quiet months of making everything inevitable, so the day itself holds no surprises.",
+    title: "Design & set up",
+    text: "Once the booking is confirmed we design and plan in detail, then build on site — florals, balloons, backdrops, lighting, tables and print, all in place ahead of time.",
   },
   {
     no: "04",
-    title: "Hold the day",
-    text: "We are present so you can be — running the occasion, or finishing the last room, until it feels entirely like yours.",
+    title: "Celebrate",
+    text: "We stay present so you can enjoy the event. Neat, high-quality results delivered on time — and a team on hand until the last guest is home.",
   },
 ];
 
 export default function About() {
   usePageMeta(
     pageTitle("About"),
-    "The story, philosophy and process behind Sambethi — a Lagos studio for events, styling and interiors."
+    "The story, values and booking process behind Sambethi — Sambeth and Sons Limited, a family event decoration and printing house in Lagos since 1998."
   );
 
   return (
@@ -62,10 +62,10 @@ export default function About() {
         eyebrow="About Sambethi"
         title={
           <>
-            Calm hands. Clear eyes. <em className="italic">Careful rooms.</em>
+            Family-run. <em className="italic">The extra mile.</em>
           </>
         }
-        lead="Sambethi is a Lagos studio of planners, stylists, decorators and producers. This is who we are, what we believe, and how we work."
+        lead="Sambethi is the trading name of Sambeth and Sons Limited — a Lagos event planning, decoration and corporate printing house, family-run since 1998. This is who we are and how we work."
       />
 
       {/* ————— Story ————— */}
@@ -73,11 +73,11 @@ export default function About() {
         <Container>
           <div className="grid items-center gap-12 md:grid-cols-12">
             <div className="md:col-span-5">
-              <Reveal>
+              <Reveal variant="scale">
                 <Frame
-                  src={pic("sambethi-founder", 1400, 1750)}
-                  alt="Ngozi Sambethi, founder"
-                  caption="Ngozi Sambethi, founder & creative director"
+                  src={pic("sambethi-workshop", 1400, 1750)}
+                  alt="The Sambethi team on site"
+                  caption="Our crew, on site — Ikate, Surulere"
                   ratio="aspect-[4/5]"
                 />
               </Reveal>
@@ -89,27 +89,28 @@ export default function About() {
               <Reveal delay={80}>
                 <div className="mt-8 space-y-6 text-[17px] leading-[1.85] text-ink/85">
                   <p>
-                    Sambethi began in 2015 with one wedding in a family compound in Ibadan, planned
-                    between shifts at an architecture practice. The bride was the founder&apos;s
-                    sister, the budget was small, and the standard was not.
+                    Sambeth and Sons Limited began in 1998 as a general merchant and a corporate
+                    printing company. For years we made unique souvenirs, brochures, invitation
+                    cards and promotional items — and the more events we printed for, the closer we
+                    came to the ones we wanted to decorate.
                   </p>
                   <p>
-                    Word travelled the way word travels in Lagos — through aunties first, then
-                    through clients. Within two years Ngozi Sambethi had left the practice, taken on
-                    a planner, a stylist and a seamstress who would not stop calling, and moved the
-                    studio into the Lekki rooms we still work from.
+                    That pull became the business you see today. We trained — deliberately, and to a
+                    high standard — until the same family that had run a print shop could also plan,
+                    coordinate and decorate a wedding end to end. The printing never left; it became
+                    one half of what we do.
                   </p>
                   <p>
-                    Today the studio is fourteen people who move between two kinds of rooms:
-                    occasions in full flow, and homes mid-transformation. The through-line is the
-                    same — atmosphere can be designed, and people feel the difference even when they
-                    cannot describe it.
+                    More than fifteen years on, we are still a family outfit in Ikate, Surulere,
+                    still going the extra mile for corporate clients, couples and families across
+                    Lagos.
                   </p>
                 </div>
               </Reveal>
               <Reveal delay={160}>
                 <p className="serif mt-10 text-xl italic text-bronze-deep">
-                  Ngozi Sambethi <span className="serif not-italic text-sm text-muted">— founder & creative director</span>
+                  Sambeth and Sons{" "}
+                  <span className="serif not-italic text-sm text-muted">— family-run since 1998</span>
                 </p>
               </Reveal>
             </div>
@@ -120,16 +121,16 @@ export default function About() {
       {/* ————— Philosophy ————— */}
       <section className="bg-tint py-24 md:py-36">
         <Container>
-          <Reveal>
+          <Reveal variant="mask">
             <Eyebrow>Philosophy</Eyebrow>
             <h2 className="serif mt-7 max-w-[18ch] text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-[1.08] tracking-[-0.015em]">
-              Four beliefs the studio is built on.
+              Four beliefs the house is built on.
             </h2>
           </Reveal>
 
           <div className="mt-16">
             {principles.map((p, i) => (
-              <Reveal key={p.no} delay={(i % 2) * 60}>
+              <Reveal key={p.no} delay={i * 80}>
                 <div className="grid gap-4 border-t border-ink/10 py-9 md:grid-cols-12 md:gap-6 md:py-12">
                   <p className="serif text-lg text-bronze md:col-span-1">{p.no}</p>
                   <h3 className="serif col-span-10 text-[clamp(1.6rem,3vw,2.5rem)] font-light leading-tight tracking-[-0.01em] md:col-span-4">
@@ -149,7 +150,7 @@ export default function About() {
       {/* ————— Process ————— */}
       <section className="py-24 md:py-36">
         <Container>
-          <Reveal>
+          <Reveal variant="mask">
             <Eyebrow>How we work</Eyebrow>
             <h2 className="serif mt-7 max-w-[18ch] text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-[1.08] tracking-[-0.015em]">
               Four movements, from first call to last guest.
@@ -159,7 +160,7 @@ export default function About() {
           <ol className="mt-16 md:mt-20">
             {process.map((step, i) => (
               <li key={step.no}>
-                <Reveal delay={(i % 2) * 60}>
+                <Reveal delay={i * 80}>
                   <div className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:py-16">
                     <div className="md:col-span-2">
                       <p className="serif text-[clamp(2rem,4vw,3.4rem)] font-light leading-none text-sand" aria-hidden>
@@ -186,10 +187,10 @@ export default function About() {
       <CtaBanner
         title={
           <>
-            Come and see <em className="italic">the studio.</em>
+            Come and see <em className="italic">the showroom.</em>
           </>
         }
-        sub="We take coffee seriously and inquiries kindly. Book a visit to the Lekki studio, or start with a call."
+        sub="We take enquiries kindly and coffee seriously. Visit us in Surulere, or start with a call or WhatsApp."
       />
     </>
   );

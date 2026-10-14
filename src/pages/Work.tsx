@@ -7,8 +7,8 @@ import { projects } from "../content/projects";
 
 export default function Work() {
   usePageMeta(
-    pageTitle("Work"),
-    "Portfolio of events, weddings, launches and interior decoration by Sambethi, Lagos."
+    pageTitle("Portfolio"),
+    "Portfolio of weddings, birthdays, corporate events and celebrations decorated by Sambethi, Lagos."
   );
 
   return (
@@ -17,10 +17,10 @@ export default function Work() {
         eyebrow="Portfolio"
         title={
           <>
-            Occasions & rooms, <em className="italic">in full.</em>
+            Occasions, <em className="italic">in full.</em>
           </>
         }
-        lead={`${projects.length} projects — weddings, launches, salons, retreats and homes, made between Lagos and the coast since 2015.`}
+        lead={`${projects.length} projects — weddings, traditional engagements, birthdays, corporate events and celebrations, decorated across Lagos since 1998.`}
       />
 
       <section className="pb-24 md:pb-32">
@@ -30,7 +30,7 @@ export default function Work() {
               const flip = i % 2 === 1;
               return (
                 <li key={p.slug} className="border-b border-line">
-                  <Reveal>
+                  <Reveal variant="scale">
                     <Link
                       to={`/work/${p.slug}`}
                       className="group grid items-center gap-6 py-12 md:grid-cols-12 md:gap-8 md:py-16"
@@ -54,7 +54,7 @@ export default function Work() {
                         <p className="serif text-6xl font-light leading-none text-sand" aria-hidden>
                           {p.no}
                         </p>
-                        <h2 className="serif mt-3 text-3xl font-light leading-tight tracking-[-0.01em] transition-colors duration-500 group-hover:text-bronze-deep md:text-[2.6rem]">
+                        <h2 className="serif mt-3 text-3xl font-light leading-tight tracking-[-0.01em] transition-colors duration-300 ease-out group-hover:text-bronze-deep md:text-[2.6rem]">
                           {p.title}
                         </h2>
                         <p className="mt-3 leading-relaxed text-muted">{p.blurb}</p>

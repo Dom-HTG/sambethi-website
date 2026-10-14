@@ -1,17 +1,24 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+
+export type RevealVariant = "up" | "scale" | "blur" | "mask";
 
 /** Fades content up once as it enters the viewport. Respects reduced motion. */
 export function Reveal({
   children,
   className = "",
   delay = 0,
+  variant = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  variant?: RevealVariant;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
+  const attach = useCallback((node: HTMLElement | null) => {
+    ref.current = node;
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -35,14 +42,27 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
+  const style = delay ? { transitionDelay: `${delay}ms` } : undefined;
+
+  if (variant === "mask") {
+    return (
+      <span ref={attach} className={`reveal-mask ${className}`}>
+        <span className="reveal-mask-inner" style={style}>
+          {children}
+        </span>
+      </span>
+    );
+  }
+
   return (
-    <div ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <div ref={attach} data-reveal={variant} className={`reveal ${className}`} style={style}>
       {children}
     </div>
   );
 }
 
-/** Endless word band. Two identical copies animate -50% for a seamless loop. */
+/** Endless word band. Two identical copies animate -50% for a seamless loop.
+ *  Pauses on hover; edges are masked to fade. */
 export function Marquee({
   items,
   className = "",
@@ -68,7 +88,7 @@ export function Marquee({
     </div>
   );
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div className={`marquee overflow-hidden ${className}`}>
       <div className="marquee-track">
         {copy}
         <div aria-hidden className="flex">

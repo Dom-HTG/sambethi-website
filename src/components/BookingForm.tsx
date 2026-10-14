@@ -8,10 +8,10 @@ const occasions = [
   "Wedding or traditional ceremony",
   "Engagement",
   "Birthday or milestone",
-  "Brand launch or party",
-  "Gallery dinner or salon",
-  "Retreat or conference",
-  "Interiors project",
+  "Anniversary or proposal",
+  "Baby shower or bridal shower",
+  "Corporate event or conference",
+  "Funeral or celebration of life",
   "Something else",
 ];
 
@@ -167,7 +167,7 @@ export function BookingForm() {
   return (
     <div ref={topRef} className="scroll-mt-24">
       {sent ? (
-        <div className="border-t border-line pt-12" role="status">
+        <div className="step-in border-t border-line pt-12" role="status">
           <p className="serif text-[clamp(2rem,4vw,3.2rem)] font-light leading-tight tracking-[-0.01em]">
             Thank you, {values.name.split(" ")[0]}
             <span className="text-bronze">.</span>
@@ -178,8 +178,8 @@ export function BookingForm() {
             {values.guests ? `${values.guests} guests` : "guest count TBC"}.
           </p>
           <p className="mt-6 max-w-md leading-relaxed text-muted">
-            Your booking request is with us. Someone from the studio — usually Ngozi herself — will
-            reply within two working days, writing from {site.email}.
+            Your enquiry is with us. Someone from Sambeth and Sons will reply within a working day
+            — by email or WhatsApp, from {site.email}.
           </p>
           <button
             type="button"
@@ -224,7 +224,7 @@ export function BookingForm() {
             <h3 className="serif mt-3 text-3xl font-light tracking-[-0.01em]">{stepTitles[step]}</h3>
           </div>
 
-          <div className="mt-9 space-y-9">
+          <div key={step} className="step-in mt-9 space-y-9">
             {step === 0 ? (
               <>
                 <Field label="What are we planning? *" htmlFor="occasion" error={errors.occasion}>
@@ -291,7 +291,7 @@ export function BookingForm() {
                           type="button"
                           onClick={() => toggleService(s.title)}
                           aria-pressed={on}
-                          className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ${
+                          className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-[transform,background-color,border-color,color] duration-200 ease-out active:scale-[0.97] ${
                             on
                               ? "border-clay bg-clay/10 text-clay"
                               : "border-ink/20 text-muted hover:border-ink/50 hover:text-ink"
@@ -395,14 +395,14 @@ export function BookingForm() {
             )}
             <button
               type="submit"
-              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-paper transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-clay active:scale-[0.97]"
+              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-paper transition-[transform,background-color] duration-200 ease-out hover:bg-clay active:scale-[0.97]"
             >
               <span>{step === 2 ? "Send booking request" : "Continue"}</span>
-              <Arrow className="w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <Arrow className="w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-muted">
-            Fields marked * are required · We reply to every request within two working days
+            Fields marked * are required · We reply to every request within a working day
           </p>
         </form>
       )}

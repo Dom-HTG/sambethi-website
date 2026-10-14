@@ -56,10 +56,10 @@ export function Pill({ to, children, variant = "dark", size = "md", className = 
   return (
     <Link
       to={to}
-      className={`group inline-flex items-center rounded-full font-medium uppercase tracking-[0.2em] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${variants} ${sizes} ${className}`}
+      className={`group inline-flex items-center rounded-full font-medium uppercase tracking-[0.2em] transition-[transform,background-color,color,border-color] duration-200 ease-out active:scale-[0.97] ${variants} ${sizes} ${className}`}
     >
       <span>{children}</span>
-      <Arrow className="w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <Arrow className="w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
 }
@@ -79,12 +79,12 @@ export function TextLink({
   return (
     <Link
       to={to}
-      className={`group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
+      className={`group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-200 ease-out ${
         light ? "text-bone-muted hover:text-bone" : "text-muted hover:text-ink"
       } ${className}`}
     >
       <span className="link-draw">{children}</span>
-      <Arrow className="w-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <Arrow className="w-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
 }
@@ -103,17 +103,17 @@ export function PageHead({
   return (
     <header className="pb-14 pt-32 md:pb-20 md:pt-44">
       <Container>
-        <Reveal>
+        <Reveal variant="mask">
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
-        <Reveal delay={70}>
-          <h1 className="serif mt-7 max-w-[16ch] text-[clamp(2.7rem,6vw,5rem)] font-light leading-[1.06] tracking-[-0.015em]">
+        <Reveal variant="mask" delay={90} className="mt-7">
+          <h1 className="serif max-w-[16ch] text-[clamp(2.7rem,6vw,5rem)] font-light leading-[1.06] tracking-[-0.015em]">
             {title}
           </h1>
         </Reveal>
         {lead ? (
-          <Reveal delay={150}>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{lead}</p>
+          <Reveal variant="blur" delay={200} className="mt-8">
+            <p className="max-w-xl text-lg leading-relaxed text-muted">{lead}</p>
           </Reveal>
         ) : null}
         {children}
@@ -126,10 +126,10 @@ export function PageHead({
 export function CtaBanner({
   title = (
     <>
-      Have an occasion or a <em className="italic">room</em> in mind?
+      Have an occasion <em className="italic">in mind?</em>
     </>
   ),
-  sub = "Tell us where you are with it — an idea, a date, or a house that needs a point of view. We will take it from there.",
+  sub = "Tell us where you are with it — an idea, a date, or a half-formed plan. We will take it from there.",
 }: {
   title?: ReactNode;
   sub?: ReactNode;
@@ -142,19 +142,19 @@ export function CtaBanner({
       />
       <Container className="relative grid gap-14 py-24 md:grid-cols-12 md:items-end md:py-36">
         <div className="md:col-span-7">
-          <Reveal>
+          <Reveal variant="mask">
             <Eyebrow tone="light">Next step</Eyebrow>
           </Reveal>
-          <Reveal delay={70}>
-            <h2 className="serif mt-7 text-[clamp(2.4rem,5.5vw,4.6rem)] font-light leading-[1.08] tracking-[-0.015em]">
+          <Reveal variant="mask" delay={90} className="mt-7">
+            <h2 className="serif text-[clamp(2.4rem,5.5vw,4.6rem)] font-light leading-[1.08] tracking-[-0.015em]">
               {title}
             </h2>
           </Reveal>
-          <Reveal delay={150}>
-            <p className="mt-7 max-w-md leading-relaxed text-bone-muted">{sub}</p>
+          <Reveal variant="blur" delay={200} className="mt-7">
+            <p className="max-w-md leading-relaxed text-bone-muted">{sub}</p>
           </Reveal>
         </div>
-        <Reveal delay={220} className="md:col-span-4 md:col-start-9">
+        <Reveal delay={260} className="md:col-span-4 md:col-start-9">
           <div className="flex flex-col items-start gap-8 md:items-end">
             <Pill to="/contact" variant="paper">
               Start a project

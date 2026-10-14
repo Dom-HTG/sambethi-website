@@ -1,7 +1,8 @@
 # Sambethi
 
-A premium marketing site for **Sambethi**, a Lagos event planning, event styling and interior
-decoration studio. Editorial, warm and minimal — built as a single-page React app.
+A premium marketing site for **Sambethi** (Sambeth and Sons Limited), a family event planning,
+decoration and corporate printing house in Surulere, Lagos. Editorial, warm and minimal — built
+as a single-page React app.
 
 ## Stack
 
@@ -40,6 +41,8 @@ src/
 - **Copy & data:** projects (`src/content/projects.ts`), services
   (`src/content/services.ts`), testimonials (`src/content/testimonials.ts`), and studio facts,
   nav and contact details (`src/content/site.ts`).
+- **Showreel:** the homepage film section plays `public/sambethi-film.mp4` (autoplay, muted,
+  looped, with a play/pause control that respects reduced motion). Swap the file to update it.
 
 ## Notes
 

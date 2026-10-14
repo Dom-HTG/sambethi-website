@@ -49,7 +49,7 @@ function Nav() {
   }, [open]);
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `text-[12px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
+    `text-[12px] font-medium uppercase tracking-[0.22em] transition-colors duration-200 ease-out ${
       isActive ? "text-ink" : "text-muted hover:text-ink"
     }`;
 
@@ -57,7 +57,7 @@ function Nav() {
     <>
       <header className="fixed inset-x-0 top-0 z-50">
         <div
-          className={`transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`transition-colors duration-300 ease-out ${
             scrolled ? "border-b border-line/80 bg-paper/85 backdrop-blur-md" : "border-b border-transparent bg-transparent"
           }`}
         >
@@ -92,12 +92,12 @@ function Nav() {
               className="relative flex h-10 w-10 items-center justify-center lg:hidden"
             >
               <span
-                className={`absolute h-px w-6 bg-ink transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`absolute h-px w-6 bg-ink transition-transform duration-300 ease-out ${
                   open ? "rotate-45" : "-translate-y-[3.5px]"
                 }`}
               />
               <span
-                className={`absolute h-px w-6 bg-ink transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`absolute h-px w-6 bg-ink transition-transform duration-300 ease-out ${
                   open ? "-rotate-45" : "translate-y-[3.5px]"
                 }`}
               />
@@ -110,7 +110,7 @@ function Nav() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-espresso text-bone transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+        className={`fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-espresso text-bone transition-opacity duration-500 ease-drawer lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -136,7 +136,7 @@ function Nav() {
             {nav.map((item, i) => (
               <li
                 key={item.to}
-                className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`transition-[opacity,transform] duration-500 ease-out ${
                   open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
                 style={{ transitionDelay: open ? `${150 + i * 70}ms` : "0ms" }}
@@ -153,7 +153,7 @@ function Nav() {
         </nav>
 
         <Container
-          className={`flex items-center justify-between gap-6 pb-10 transition-all delay-500 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`flex items-center justify-between gap-6 pb-10 transition-[opacity,transform] delay-300 duration-500 ease-out ${
             open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
         >
@@ -169,6 +169,50 @@ function Nav() {
   );
 }
 
+/* ————— Footer social glyphs ————— */
+function SocialGlyph({ label }: { label: string }) {
+  const cls = "h-[19px] w-[19px]";
+  const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  switch (label) {
+    case "Facebook":
+      return (
+        <svg viewBox="0 0 24 24" {...stroke} className={cls} aria-hidden>
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      );
+    case "Instagram":
+      return (
+        <svg viewBox="0 0 24 24" {...stroke} className={cls} aria-hidden>
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "TikTok":
+      return (
+        <svg viewBox="0 0 24 24" {...stroke} className={cls} aria-hidden>
+          <path d="M14 3v11.2a3.6 3.6 0 1 1-3.6-3.6" />
+          <path d="M14 5.6c1 1.5 2.6 2.4 4.4 2.5" />
+        </svg>
+      );
+    case "X":
+      return (
+        <svg viewBox="0 0 24 24" {...stroke} className={cls} aria-hidden>
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg>
+      );
+    case "Threads":
+      return (
+        <svg viewBox="0 0 24 24" {...stroke} className={cls} aria-hidden>
+          <circle cx="11.5" cy="12" r="3.6" />
+          <path d="M15.1 8.4v5.1a2.7 2.7 0 0 0 5.4 0V12a9 9 0 1 0-3.2 6.9" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 /* ————— Footer ————— */
 function Footer() {
   const year = new Date().getFullYear();
@@ -182,7 +226,8 @@ function Footer() {
               <Wordmark onDark size="lg" />
             </span>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-bone-muted">
-              A Lagos studio composing occasions, styling celebrations and finishing homes — since 2015.
+              A family event decoration and printing house in Surulere, Lagos — going the extra
+              mile since 1998.
             </p>
             <ul className="mt-8 flex items-center gap-5">
               {site.socials.map((s) => (
@@ -195,17 +240,7 @@ function Footer() {
                     title={s.label}
                     className="inline-flex items-center justify-center text-bone-muted transition-colors duration-300 hover:text-clay"
                   >
-                    {s.label === "Facebook" ? (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[19px] w-[19px]" aria-hidden>
-                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[19px] w-[19px]" aria-hidden>
-                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
-                        <circle cx="12" cy="12" r="4.2" />
-                        <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
-                      </svg>
-                    )}
+                    <SocialGlyph label={s.label} />
                   </a>
                 </li>
               ))}
@@ -239,7 +274,7 @@ function Footer() {
           </nav>
 
           <div className="md:col-span-3">
-            <p className="text-[10px] uppercase tracking-[0.26em] text-bone-muted">Studio</p>
+            <p className="text-[10px] uppercase tracking-[0.26em] text-bone-muted">Reach us</p>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed">
               <li>
                 <a href={`mailto:${site.email}`} className="transition-colors duration-300 hover:text-clay">
@@ -258,11 +293,11 @@ function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-3 border-t border-bone/10 py-7 text-[11px] uppercase tracking-[0.18em] text-bone-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Sambethi Studio · Lagos, Nigeria</p>
+          <p>© {year} Sambeth and Sons Limited · Lagos, Nigeria</p>
           <a href={site.url} className="transition-colors duration-300 hover:text-bone">
             {site.url.replace(/^https?:\/\//, "")}
           </a>
-          <p className="serif normal-case tracking-normal text-bone/60">Made with patience, in Lagos</p>
+          <p className="serif normal-case tracking-normal text-bone/60">The extra mile, since 1998</p>
         </div>
       </Container>
     </footer>

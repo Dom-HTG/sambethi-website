@@ -21,6 +21,11 @@
   --color-bronze-deep: #6e5530;
   --color-clay: #9f5a2a;
   --color-err: #9c4028;
+
+  /* ————— Motion ————— */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* ————— Base ————— */
@@ -64,20 +69,82 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ————— Scroll reveal ————— */
+/* ————— Scroll reveal —————
+   One IntersectionObserver (see Motion.tsx) toggles `.is-in`. Variants are
+   selected with the `data-reveal` attribute: up · scale · blur. `mask` uses a
+   separate clipped-inner structure so display lines rise out of a hidden band. */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
   transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out),
+    filter 0.7s var(--ease-out);
+}
+.reveal[data-reveal="up"] {
+  transform: translateY(22px);
+}
+.reveal[data-reveal="scale"] {
+  transform: translateY(20px) scale(0.965);
+}
+.reveal[data-reveal="blur"] {
+  transform: translateY(14px);
+  filter: blur(6px);
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+/* Masked line reveal — text rises out of a clipped band. */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+}
+.reveal-mask-inner {
+  display: block;
+  transform: translateY(112%);
+  opacity: 0;
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.5s var(--ease-out);
+}
+.reveal-mask.is-in > .reveal-mask-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Booking-form step change — occasional, so a short entrance is allowed. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-in {
+  animation: step-in 0.45s var(--ease-out) both;
+}
+
+/* Stats rule draws in from the left as its block reveals. */
+.stat-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out);
+}
+.reveal.is-in .stat-rule {
+  transform: scaleX(1);
 }
 
 /* ————— Marquee ————— */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
 .marquee-track {
   display: flex;
   width: max-content;
@@ -108,7 +175,7 @@ body {
   width: 1px;
   height: 40%;
   background: var(--color-clay);
-  animation: scrollcue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation: scrollcue 2.6s var(--ease-in-out) infinite;
 }
 @keyframes scrollcue {
   from {
@@ -139,7 +206,7 @@ body {
   padding: 0.8rem 0;
   font-size: 1rem;
   color: var(--color-ink);
-  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s var(--ease-out);
 }
 .field::placeholder {
   color: var(--color-muted);
@@ -162,24 +229,39 @@ select.field {
   background-size: 0% 1px;
   background-repeat: no-repeat;
   background-position: left 100%;
-  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-size 0.4s var(--ease-out);
 }
 a:hover .link-draw,
 .group:hover .link-draw {
   background-size: 100% 1px;
 }
 
-/* ————— Reduced motion ————— */
+/* ————— Media hover (pointer-gated so taps don't fire false hovers) ————— */
+.frame-media {
+  transition: transform 1s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .frame-media {
+    transform: scale(1.045);
+  }
+}
+
+/* ————— Reduced motion —————
+   Fewer and gentler, not zero: drop movement/transforms, keep the fade. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .reveal,
+  .reveal-mask-inner,
+  .step-in,
   .marquee-track,
+  .stat-rule,
   .scroll-line::after {
-    animation: none;
+    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 }

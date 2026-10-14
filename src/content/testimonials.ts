@@ -7,20 +7,20 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "The room felt like a story about our two families before a word was said. Guests still talk about the table — but more than that, they talk about how calm we both looked all day.",
-    name: "Temilade Adéyẹmí",
-    role: "Bride, Adéyẹmí × Okáfor — Lekki, 2025",
+      "Sambeth and Sons transformed our wedding venue completely. Everything looked beautiful and the team was professional from beginning to end.",
+    name: "Temilade",
+    role: "Wedding — Lekki, 2025",
   },
   {
     quote:
-      "Sambethi understood that an art dinner should never compete with the work on the walls. The light, the seating, the pace — everything deferred to the art, and the evening sold itself.",
-    name: "Zainab Bello-Daniel",
-    role: "Director, Ona Gallery — Ikoyi, 2025",
+      "They handled our end-of-year party from start to finish — decoration, stage, lighting and even the printed awards. Our staff are still talking about it.",
+    name: "Chidinma",
+    role: "Corporate end-of-year party — Victoria Island, 2024",
   },
   {
     quote:
-      "They finished our house in four months and left it feeling like it had been ours for a decade. Nothing matches my memory of any catalogue — it simply matches us.",
-    name: "Kunle Onyeama",
-    role: "Homeowner, The Eko Residence — Victoria Island, 2024",
+      "The balloons, the flowers, the backdrop — it looked exactly like the picture we sent. They really do go the extra mile.",
+    name: "Adaeze",
+    role: "Baby shower — Lekki, 2023",
   },
 ];

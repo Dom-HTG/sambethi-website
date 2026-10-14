@@ -30,9 +30,7 @@ export function Frame({
           decoding={eager ? "sync" : "async"}
           fetchPriority={eager ? "high" : undefined}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full object-cover ${
-            zoom ? "transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]" : ""
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover ${zoom ? "frame-media" : ""}`}
         />
       </div>
       {caption ? (

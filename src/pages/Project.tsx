@@ -49,11 +49,11 @@ export default function Project() {
             </Reveal>
             <div className="mt-10 grid gap-6 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-8">
-                <Reveal delay={60}>
+                <Reveal variant="mask" delay={60}>
                   <Eyebrow>{project.occasion}</Eyebrow>
                 </Reveal>
-                <Reveal delay={140}>
-                  <h1 className="serif mt-6 text-[clamp(2.8rem,6vw,5.2rem)] font-light leading-[1.05] tracking-[-0.015em]">
+                <Reveal variant="mask" delay={150} className="mt-6">
+                  <h1 className="serif text-[clamp(2.8rem,6vw,5.2rem)] font-light leading-[1.05] tracking-[-0.015em]">
                     {project.title}
                     <span className="text-clay">.</span>
                   </h1>
@@ -96,7 +96,7 @@ export default function Project() {
         </header>
 
         <Container className="mt-12 md:mt-16">
-          <Reveal>
+          <Reveal variant="scale">
             <Frame
               src={project.cover.src}
               alt={`${project.title} — ${project.cover.caption}`}
@@ -154,7 +154,7 @@ export default function Project() {
               {project.gallery.map((shot, i) => {
                 const slot = layoutFor(i);
                 return (
-                  <Reveal key={i} className={slot.cls} delay={(i % 2) * 100}>
+                  <Reveal key={i} className={slot.cls} variant="scale" delay={i * 90}>
                     <Frame
                       src={shot.src}
                       alt={shot.caption}

@@ -7,7 +7,7 @@ import { services } from "../content/services";
 export default function Services() {
   usePageMeta(
     pageTitle("Services"),
-    "Event planning, event styling, interior decoration and event production by Sambethi, Lagos."
+    "Event planning, event decoration, corporate and conference events, and corporate printing by Sambethi — Sambeth and Sons Limited, Lagos."
   );
 
   return (
@@ -19,7 +19,7 @@ export default function Services() {
             What we can take <em className="italic">off your hands.</em>
           </>
         }
-        lead="Four disciplines, usually combined. Most clients arrive with an event, a house, or only a feeling — and leave with a plan."
+        lead="Four disciplines, usually combined. Most clients arrive with an event and a date — and leave with a plan, a quotation and a room that is fully dressed."
       />
 
       <section className="pb-24 md:pb-32">
@@ -33,6 +33,7 @@ export default function Services() {
                 className="grid scroll-mt-28 items-center gap-10 border-t border-line py-16 md:grid-cols-12 md:gap-8 md:py-24"
               >
                 <Reveal
+                  variant="scale"
                   className={
                     flip ? "md:order-2 md:col-span-5 md:col-start-8" : "md:col-span-5"
                   }
@@ -102,7 +103,7 @@ export default function Services() {
             Not sure which one <em className="italic">you need?</em>
           </>
         }
-        sub="Most projects begin as one discipline and quietly become three. Tell us what you are planning and we will show you what it will take."
+        sub="Most events begin as one service and quietly become three. Tell us what you are planning and we will show you what it takes."
       />
     </>
   );
