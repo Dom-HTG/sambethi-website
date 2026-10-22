@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { nav, site } from "../content/site";
 import { services } from "../content/services";
 import { LogoMark, Wordmark } from "./Logo";
+import Soundtrack from "./Soundtrack";
 import { Container, Pill } from "./UI";
 
 /* ————— Scroll management: top of page on navigation, anchored when a hash is present ————— */
@@ -320,6 +321,7 @@ export default function Chrome({ children }: { children?: ReactNode }) {
         {children ?? <Outlet />}
       </main>
       <Footer />
+      <Soundtrack />
       <div aria-hidden className="grain" />
     </div>
   );

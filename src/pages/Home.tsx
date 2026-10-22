@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { Arrow, Container, CtaBanner, Eyebrow, Pill, TextLink } from "../components/UI";
 import { Marquee, Reveal } from "../components/Motion";
-import { Frame } from "../components/Media";
+import { Frame, VideoStage, VideoTile } from "../components/Media";
 import { pageTitle, usePageMeta } from "../lib/meta";
-import { pic } from "../content/images";
+import { gallery } from "../content/gallery";
 import { projects } from "../content/projects";
 import type { Project } from "../content/projects";
 import { services } from "../content/services";
 import { testimonials } from "../content/testimonials";
+import { videos } from "../content/videos";
 
 const stats = [
   { value: "'98", label: "Trading since" },
@@ -67,92 +68,6 @@ function Feature({ p, flip = false }: { p: Project; flip?: boolean }) {
         </Reveal>
       </div>
     </article>
-  );
-}
-
-function Film() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.play()
-      .then(() => setPlaying(true))
-      .catch(() => setPlaying(false));
-  }, []);
-
-  function toggle() {
-    const v = ref.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play()
-        .then(() => setPlaying(true))
-        .catch(() => {});
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  }
-
-  return (
-    <section className="relative bg-espresso text-bone">
-      <div className="relative h-[62vh] min-h-[400px] max-h-[820px] w-full overflow-hidden">
-        <video
-          ref={ref}
-          className="absolute inset-0 h-full w-full object-cover opacity-[0.92]"
-          src="/sambethi-film.mp4"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label="A short film of recent Sambethi occasions"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/25 to-espresso/45"
-        />
-        <Container className="relative flex h-full flex-col justify-between py-10 md:py-14">
-          <Reveal>
-            <Eyebrow tone="light">The film</Eyebrow>
-          </Reveal>
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <Reveal delay={80}>
-              <p className="serif max-w-xl text-[clamp(1.9rem,4vw,3.4rem)] font-light leading-[1.12] tracking-[-0.01em]">
-                The extra mile, <em className="italic">in motion.</em>
-              </p>
-              <p className="mt-5 max-w-md leading-relaxed text-bone-muted">
-                A minute inside recent occasions — the build, the light, and the moment the room is
-                finally ready.
-              </p>
-            </Reveal>
-            <Reveal delay={160}>
-              <button
-                type="button"
-                onClick={toggle}
-                aria-pressed={playing}
-                className="group inline-flex items-center gap-3 rounded-full border border-bone/30 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-bone transition-[transform,background-color,color,border-color] duration-200 ease-out hover:bg-bone hover:text-ink active:scale-[0.97]"
-              >
-                <span className="flex h-4 w-4 items-center justify-center">
-                  {playing ? (
-                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="h-3.5 w-3.5">
-                      <rect x="3.2" y="2.4" width="3.2" height="11.2" rx="0.6" />
-                      <rect x="9.6" y="2.4" width="3.2" height="11.2" rx="0.6" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="h-3.5 w-3.5">
-                      <path d="M3.4 2.3a.9.9 0 0 1 1.37-.77l8.1 5.7a.9.9 0 0 1 0 1.54l-8.1 5.7A.9.9 0 0 1 3.4 13.7z" />
-                    </svg>
-                  )}
-                </span>
-                {playing ? "Pause the film" : "Play the film"}
-              </button>
-            </Reveal>
-          </div>
-        </Container>
-      </div>
-    </section>
   );
 }
 
@@ -215,9 +130,9 @@ export default function Home() {
             <Reveal delay={200} className="lg:col-span-4 lg:col-start-9">
               <div>
                 <Frame
-                  src={pic("sambethi-hero", 1400, 1750)}
-                  alt="Reception tablescape decorated by Sambethi"
-                  caption="A Sambethi tablescape — detail, 2025"
+                  src="/media/table-plum.jpg"
+                  alt="Plum and white floral tablescape decorated by Sambethi"
+                  caption="Plum, ivory & gold — a Sambethi tablescape"
                   ratio="aspect-[3/4]"
                   eager
                 />
@@ -385,8 +300,87 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ————— The film ————— */}
-      <Film />
+      {/* ————— In motion ————— */}
+      <section className="relative bg-espresso text-bone">
+        <Container className="pt-24 md:pt-32">
+          <Reveal variant="mask">
+            <Eyebrow tone="light">In motion</Eyebrow>
+          </Reveal>
+          <Reveal variant="mask" delay={90} className="mt-7">
+            <h2 className="serif max-w-[20ch] text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-[1.08] tracking-[-0.015em]">
+              The extra mile, <em className="italic">in motion.</em>
+            </h2>
+          </Reveal>
+          <Reveal variant="blur" delay={180} className="mt-6">
+            <p className="max-w-md leading-relaxed text-bone-muted">
+              Not stills — a look behind the build: the set-ups, the light, and the moment the
+              room is finally ready.
+            </p>
+          </Reveal>
+        </Container>
+
+        <Reveal variant="scale" className="mt-12 md:mt-16">
+          <VideoStage
+            src={videos.feature.src}
+            caption={videos.feature.caption}
+            ariaLabel="Featured video of a recent Sambethi build"
+          />
+        </Reveal>
+
+        <Container className="py-14 md:py-20">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+            {videos.clips.map((clip, i) => (
+              <Reveal
+                key={clip.src}
+                variant="scale"
+                delay={i * 90}
+                className="w-[72vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none"
+              >
+                <VideoTile
+                  src={clip.src}
+                  no={clip.no}
+                  caption={clip.caption}
+                  ariaLabel={`Video ${clip.no} — ${clip.caption}`}
+                />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ————— Recent frames ————— */}
+      <section className="py-24 md:py-36">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Reveal variant="mask">
+              <Eyebrow>Recent frames</Eyebrow>
+              <h2 className="serif mt-7 max-w-[18ch] text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-[1.08] tracking-[-0.015em]">
+                A closer look at <em className="italic">the work.</em>
+              </h2>
+            </Reveal>
+            <Reveal variant="blur" delay={140} className="max-w-xs">
+              <p className="mb-1 leading-relaxed text-muted">
+                Set-ups, tablescapes, print and crew — photographed on real occasions across Lagos.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:grid-cols-12 md:gap-6">
+            {gallery.map((shot, i) => (
+              <Reveal key={shot.src} variant="scale" delay={(i % 3) * 80} className={shot.span}>
+                <Frame
+                  src={shot.src}
+                  alt={shot.alt}
+                  caption={shot.caption}
+                  ratio={shot.ratio}
+                  fit={shot.fit}
+                  zoom
+                />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* ————— Testimonials ————— */}
       <section className="bg-tint py-24 md:py-36">

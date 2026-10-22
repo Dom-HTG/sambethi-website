@@ -35,14 +35,19 @@ src/
 
 ## Replacing placeholders
 
-- **Photography:** every image resolves through `src/content/images.ts` → `pic(seed, w, h)`.
-  Replace the function body with your own asset URLs/paths keyed by seed and the whole site
-  updates. Remote failures fall back to a branded placeholder so nothing looks broken.
+- **Photography:** real Sambethi photos live in `public/media/` and are registered in
+  `src/content/gallery.ts` (homepage "Recent frames" grid), plus the hero, About and Services
+  pages. The remaining stock fallbacks resolve through `src/content/images.ts` → `pic(seed, w, h)`.
 - **Copy & data:** projects (`src/content/projects.ts`), services
   (`src/content/services.ts`), testimonials (`src/content/testimonials.ts`), and studio facts,
   nav and contact details (`src/content/site.ts`).
-- **Showreel:** the homepage film section plays `public/sambethi-film.mp4` (autoplay, muted,
-  looped, with a play/pause control that respects reduced motion). Swap the file to update it.
+- **Video:** the homepage "In motion" section plays `public/media/build-feature.mp4` (landscape)
+  plus three portrait clips (`reel-first-light.mp4`, `reel-draping.mp4`, `reel-3.mp4`). Captions
+  and labels live in `src/content/videos.ts`. Muted autoplay runs only while a clip is on screen
+  and is disabled under reduced motion.
+- **Soundtrack:** `public/media/sambethi-ambience.mp3` is an original ambient loop synthesised
+  in-house for Sambethi — no third-party samples or licensing. It plays only after the visitor
+  turns it on, then loops across pages at low volume.
 
 ## Notes
 

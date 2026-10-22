@@ -2,7 +2,6 @@ import { Container, CtaBanner, Eyebrow, PageHead } from "../components/UI";
 import { Reveal } from "../components/Motion";
 import { Frame } from "../components/Media";
 import { pageTitle, usePageMeta } from "../lib/meta";
-import { pic } from "../content/images";
 
 const principles = [
   {
@@ -75,10 +74,11 @@ export default function About() {
             <div className="md:col-span-5">
               <Reveal variant="scale">
                 <Frame
-                  src={pic("sambethi-workshop", 1400, 1750)}
-                  alt="The Sambethi team on site"
-                  caption="Our crew, on site — Ikate, Surulere"
-                  ratio="aspect-[4/5]"
+                  src="/media/team.jpg"
+                  alt="The Sambethi events crew on site in Lagos"
+                  caption="Our crew, on site — Lagos"
+                  ratio="aspect-[16/10]"
+                  zoom
                 />
               </Reveal>
             </div>

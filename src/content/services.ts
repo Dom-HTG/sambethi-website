@@ -49,7 +49,7 @@ export const services: Service[] = [
       "Guest tables, VIP tables and chair decoration",
       "Lighting, canopies and tent dressing",
     ],
-    image: pic("svc-decoration", 1400, 1750),
+    image: "/media/table-burgundy.jpg",
   },
   {
     id: "corporate",
@@ -69,7 +69,7 @@ export const services: Service[] = [
       "Stage, backdrop and branded build",
       "On-site coordination crew",
     ],
-    image: pic("svc-corporate", 1400, 1750),
+    image: "/media/induction.jpg",
   },
   {
     id: "printing",
