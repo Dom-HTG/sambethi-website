@@ -42,8 +42,12 @@ const isProd = process.env.NODE_ENV === "production";
 const appUrl = (
   process.env.APP_URL ||
   process.env.PUBLIC_APP_URL ||
-  (isProd ? "https://sambethi.com" : "http://localhost:5173")
+  ""
 ).replace(/\/$/, "");
+
+if (!appUrl) {
+  console.warn("[env] APP_URL is not set — the OAuth redirect URI cannot be built.");
+}
 
 const clientId = process.env.GOOGLE_CLIENT_ID || "";
 const clientSecret = process.env.GOOGLE_CLIENT_SECRET || "";

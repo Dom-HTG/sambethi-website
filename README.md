@@ -78,13 +78,14 @@ frontend keeps calling same-origin `/api`.
    previews):
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS`, `SESSION_SECRET`
    - `SUPABASE_URL`, `SUPABASE_SECRET_KEY`
-   - `APP_URL=https://<your-site>.netlify.app` (or your custom domain)
+   - `APP_URL=https://sambethi.com` — the **production** domain, never `localhost`
 2. In **Google Auth Platform → Clients**, add the redirect URI:
-   `https://<your-site>.netlify.app/api/auth/callback`
+   `https://sambethi.com/api/auth/callback`
 3. Deploy. Netlify runs `npm run build` (Node 20) and bundles the function.
 
 `APP_URL` must exactly match the domain you browse, or OAuth returns
-`redirect_uri_mismatch`.
+`redirect_uri_mismatch`. `APP_URL` is a public domain, not a secret, so `netlify.toml`
+adds `SECRETS_SCAN_OMIT_KEYS = "APP_URL"` to stop Netlify's secrets scan from flagging it.
 
 ### API
 
