@@ -4,9 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  # Public configuration, not credentials: the domain appears in SEO meta and the
-  # allowlist address is already published on the site.
-  SECRETS_SCAN_OMIT_KEYS = "APP_URL,ADMIN_EMAILS"
+  # Public configuration, not credentials: the domain appears in SEO meta, the
+  # allowlist address is already published on the site, and PORT is not sensitive.
+  SECRETS_SCAN_OMIT_KEYS = "APP_URL,ADMIN_EMAILS,PORT"
 
 [functions]
   directory = "netlify/functions"
