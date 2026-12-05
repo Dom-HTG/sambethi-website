@@ -67,6 +67,25 @@ automatically in production.
 - **Production:** `npm run build` then `npm start` — the standalone server in
   `api/server.mjs` serves `dist/` and the API, including SPA deep-link fallbacks.
 
+### Deploying to Netlify
+
+Netlify serves the built `dist/` statically; the Express API runs as a serverless
+function (`netlify/functions/api.mjs`, wrapped with `serverless-http`). `netlify.toml`
+rewrites `/api/*` to that function and falls back to `index.html` for SPA routes, so the
+frontend keeps calling same-origin `/api`.
+
+1. Set these in **Site configuration → Environment variables** (Production and Deploy
+   previews):
+   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS`, `SESSION_SECRET`
+   - `SUPABASE_URL`, `SUPABASE_SECRET_KEY`
+   - `APP_URL=https://<your-site>.netlify.app` (or your custom domain)
+2. In **Google Auth Platform → Clients**, add the redirect URI:
+   `https://<your-site>.netlify.app/api/auth/callback`
+3. Deploy. Netlify runs `npm run build` (Node 20) and bundles the function.
+
+`APP_URL` must exactly match the domain you browse, or OAuth returns
+`redirect_uri_mismatch`.
+
 ### API
 
 | Method | Route | Access | Purpose |
