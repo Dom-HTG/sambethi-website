@@ -2,3 +2,9 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Local environment + runtime booking data
+.env
+.env.example
+.env.*ssss
+api/data/

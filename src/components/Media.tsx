@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fallbackMark } from "../content/images";
 import { Container } from "./UI";
 
 export function Frame({
@@ -21,18 +20,15 @@ export function Frame({
   fit?: "cover" | "contain";
   className?: string;
 }) {
-  const [failed, setFailed] = useState(false);
-
   return (
     <figure className={className}>
       <div className={`relative overflow-hidden bg-sand shadow-[0_28px_70px_-38px_rgba(38,33,25,0.45)] ring-1 ring-ink/[0.05] ${ratio}`}>
         <img
-          src={failed ? fallbackMark() : src}
+          src={src}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           decoding={eager ? "sync" : "async"}
           fetchPriority={eager ? "high" : undefined}
-          onError={() => setFailed(true)}
           className={`absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"} ${zoom ? "frame-media" : ""}`}
         />
       </div>

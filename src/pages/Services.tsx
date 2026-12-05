@@ -26,32 +26,37 @@ export default function Services() {
         <Container>
           {services.map((s, i) => {
             const flip = i % 2 === 1;
+            const hasImage = Boolean(s.image);
             return (
               <section
                 key={s.id}
                 id={s.id}
                 className="grid scroll-mt-28 items-center gap-10 border-t border-line py-16 md:grid-cols-12 md:gap-8 md:py-24"
               >
-                <Reveal
-                  variant="scale"
-                  className={
-                    flip ? "md:order-2 md:col-span-5 md:col-start-8" : "md:col-span-5"
-                  }
-                >
-                  <Frame
-                    src={s.image}
-                    alt={`${s.title} — Sambethi, Lagos`}
-                    caption={`${s.no} — ${s.title}`}
-                    ratio="aspect-[3/4]"
-                    zoom
-                  />
-                </Reveal>
+                {s.image ? (
+                  <Reveal
+                    variant="scale"
+                    className={
+                      flip ? "md:order-2 md:col-span-5 md:col-start-8" : "md:col-span-5"
+                    }
+                  >
+                    <Frame
+                      src={s.image}
+                      alt={`${s.title} — Sambethi, Lagos`}
+                      caption={`${s.no} — ${s.title}`}
+                      ratio="aspect-[3/4]"
+                      zoom
+                    />
+                  </Reveal>
+                ) : null}
 
                 <div
                   className={
-                    flip
-                      ? "md:order-1 md:col-span-6 md:col-start-1 md:row-start-1"
-                      : "md:col-span-6 md:col-start-7"
+                    !hasImage
+                      ? "md:col-span-8 md:col-start-3"
+                      : flip
+                        ? "md:order-1 md:col-span-6 md:col-start-1 md:row-start-1"
+                        : "md:col-span-6 md:col-start-7"
                   }
                 >
                   <Reveal delay={flip ? 0 : 100}>

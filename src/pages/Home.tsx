@@ -35,18 +35,23 @@ const marqueeItems = [
 ];
 
 function Feature({ p, flip = false }: { p: Project; flip?: boolean }) {
+  const hasCover = Boolean(p.cover);
   return (
     <article className="grid items-end gap-6 md:grid-cols-12 md:gap-8">
-      <Reveal variant="scale" className={flip ? "md:order-2 md:col-span-7 md:col-start-6" : "md:col-span-7"}>
-        <Link to={`/work/${p.slug}`} className="group block" tabIndex={-1} aria-hidden>
-          <Frame src={p.cover.src} alt={`${p.title} — ${p.cover.caption}`} caption={p.cover.caption} ratio="aspect-[4/3]" zoom />
-        </Link>
-      </Reveal>
+      {p.cover ? (
+        <Reveal variant="scale" className={flip ? "md:order-2 md:col-span-7 md:col-start-6" : "md:col-span-7"}>
+          <Link to={`/work/${p.slug}`} className="group block" tabIndex={-1} aria-hidden>
+            <Frame src={p.cover.src} alt={`${p.title} — ${p.cover.caption}`} caption={p.cover.caption} ratio="aspect-[4/3]" zoom />
+          </Link>
+        </Reveal>
+      ) : null}
       <div
         className={
-          flip
-            ? "md:order-1 md:col-span-4 md:col-start-2 md:row-start-1"
-            : "md:col-span-4 md:col-start-9"
+          !hasCover
+            ? "md:col-span-8"
+            : flip
+              ? "md:order-1 md:col-span-4 md:col-start-2 md:row-start-1"
+              : "md:col-span-4 md:col-start-9"
         }
       >
         <Reveal delay={flip ? 0 : 120}>
@@ -254,21 +259,23 @@ export default function Home() {
               <div
                 aria-hidden
                 className={`pointer-events-none absolute left-0 top-0 z-10 hidden aspect-[4/5] w-[240px] transition-[transform,opacity] duration-300 ease-out lg:block ${
-                  peek.on ? "opacity-100" : "opacity-0"
+                  peek.on && services[peek.i]?.image ? "opacity-100" : "opacity-0"
                 }`}
                 style={{ transform: `translate(${peek.x}px, ${peek.y}px)` }}
               >
-                {services.map((s, i) => (
-                  <img
-                    key={s.id}
-                    src={s.image}
-                    alt=""
-                    loading="lazy"
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-                      peek.i === i ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                ))}
+                {services.map((s, i) =>
+                  s.image ? (
+                    <img
+                      key={s.id}
+                      src={s.image}
+                      alt=""
+                      loading="lazy"
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                        peek.i === i ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  ) : null,
+                )}
               </div>
             ) : null}
           </div>

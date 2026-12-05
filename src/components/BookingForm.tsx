@@ -88,6 +88,8 @@ export function BookingForm() {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   const set = (key: keyof Values) => (e: { target: { value: string } }) => {
@@ -130,15 +132,62 @@ export function BookingForm() {
     });
   }
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (step < 2) {
       if (!validate(step)) return;
       goTo(step + 1);
       return;
     }
-    // TODO: send `values` to your booking backend (Formspree, Resend, your API…).
-    setSent(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubmitError(null);
+    setErrors({});
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          occasion: values.occasion,
+          date: values.date,
+          guests: values.guests,
+          location: values.location,
+          services: values.services,
+          budget: values.budget,
+          name: values.name,
+          email: values.email,
+          phone: values.phone,
+          message: values.message,
+        }),
+      });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const fields =
+          data && typeof data === "object" && data.fields
+            ? (data.fields as Partial<Record<keyof Values, string>>)
+            : {};
+        if (Object.keys(fields).length > 0) {
+          setErrors(fields);
+          const first = Object.keys(fields)[0] as keyof Values;
+          goTo(first === "occasion" ? 0 : 1);
+        }
+        setSubmitError(
+          (data && typeof data === "object" && data.error) ||
+            "We could not send your request. Please try again.",
+        );
+        return;
+      }
+
+      setSent(true);
+    } catch {
+      setSubmitError(
+        "We could not reach the booking desk. Please check your connection and try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function reset() {
@@ -146,6 +195,7 @@ export function BookingForm() {
     setErrors({});
     setStep(0);
     setSent(false);
+    setSubmitError(null);
   }
 
   const inputCls = "field";
@@ -381,6 +431,12 @@ export function BookingForm() {
             ) : null}
           </div>
 
+          {submitError ? (
+            <p role="alert" className="mt-8 border-l-2 border-err bg-err/[0.06] px-4 py-3 text-sm text-err">
+              {submitError}
+            </p>
+          ) : null}
+
           <div className="mt-10 flex flex-wrap items-center justify-between gap-6 pt-2">
             {step > 0 ? (
               <button
@@ -395,10 +451,19 @@ export function BookingForm() {
             )}
             <button
               type="submit"
-              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-paper transition-[transform,background-color] duration-200 ease-out hover:bg-clay active:scale-[0.97]"
+              disabled={submitting}
+              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-paper transition-[transform,background-color,opacity] duration-200 ease-out hover:bg-clay active:scale-[0.97] disabled:cursor-wait disabled:opacity-70"
             >
-              <span>{step === 2 ? "Send booking request" : "Continue"}</span>
-              <Arrow className="w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>
+                {step === 2
+                  ? submitting
+                    ? "Sending…"
+                    : "Send booking request"
+                  : "Continue"}
+              </span>
+              {!submitting ? (
+                <Arrow className="w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              ) : null}
             </button>
           </div>
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-muted">

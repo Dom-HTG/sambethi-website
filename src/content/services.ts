@@ -1,5 +1,3 @@
-import { pic } from "./images";
-
 export type Service = {
   id: string;
   no: string;
@@ -7,7 +5,7 @@ export type Service = {
   short: string;
   body: string[];
   scope: string[];
-  image: string;
+  image?: string;
 };
 
 export const services: Service[] = [
@@ -29,7 +27,6 @@ export const services: Service[] = [
       "Guest logistics, RSVPs and seating",
       "Run-sheets and on-the-day direction",
     ],
-    image: pic("svc-planning", 1400, 1750),
   },
   {
     id: "decoration",
@@ -89,6 +86,5 @@ export const services: Service[] = [
       "Event rentals — tables, chairs and canopies",
       "Design, proofing and delivery",
     ],
-    image: pic("svc-printing", 1400, 1750),
   },
 ];

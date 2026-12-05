@@ -95,17 +95,19 @@ export default function Project() {
           </Container>
         </header>
 
-        <Container className="mt-12 md:mt-16">
-          <Reveal variant="scale">
-            <Frame
-              src={project.cover.src}
-              alt={`${project.title} — ${project.cover.caption}`}
-              caption={project.cover.caption}
-              ratio="aspect-[16/10]"
-              eager
-            />
-          </Reveal>
-        </Container>
+        {project.cover ? (
+          <Container className="mt-12 md:mt-16">
+            <Reveal variant="scale">
+              <Frame
+                src={project.cover.src}
+                alt={`${project.title} — ${project.cover.caption}`}
+                caption={project.cover.caption}
+                ratio="aspect-[16/10]"
+                eager
+              />
+            </Reveal>
+          </Container>
+        ) : null}
 
         {/* Story */}
         <section className="py-20 md:py-28">
@@ -148,27 +150,29 @@ export default function Project() {
         ) : null}
 
         {/* Gallery */}
-        <section className="py-16 md:py-24">
-          <Container>
-            <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-              {project.gallery.map((shot, i) => {
-                const slot = layoutFor(i);
-                return (
-                  <Reveal key={i} className={slot.cls} variant="scale" delay={i * 90}>
-                    <Frame
-                      src={shot.src}
-                      alt={shot.caption}
-                      caption={shot.caption}
-                      ratio={slot.ratio}
-                      zoom
-                      className="h-full"
-                    />
-                  </Reveal>
-                );
-              })}
-            </div>
-          </Container>
-        </section>
+        {project.gallery.length > 0 ? (
+          <section className="py-16 md:py-24">
+            <Container>
+              <div className="grid gap-8 md:grid-cols-12 md:gap-10">
+                {project.gallery.map((shot, i) => {
+                  const slot = layoutFor(i);
+                  return (
+                    <Reveal key={i} className={slot.cls} variant="scale" delay={i * 90}>
+                      <Frame
+                        src={shot.src}
+                        alt={shot.caption}
+                        caption={shot.caption}
+                        ratio={slot.ratio}
+                        zoom
+                        className="h-full"
+                      />
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </Container>
+          </section>
+        ) : null}
 
         {/* Next project */}
         <section className="border-t border-line">

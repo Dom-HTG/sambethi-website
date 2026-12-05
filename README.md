@@ -22,6 +22,70 @@ npm run build      # typecheck + production build to dist/
 npm run preview    # serve the production build
 ```
 
+## Admin dashboard
+
+Bookings submitted from the site are stored by the API in `/api` and managed from a
+private dashboard at **`/admin`**.
+
+- **Sign-in:** Google OAuth (authorization-code flow). Restrict access with an email
+  allowlist via `ADMIN_EMAILS`.
+- **Dashboard:** live status counts, search, status filters, sorting, CSV export, and a
+  detail drawer to change status, keep private notes and view the activity history.
+- **Public form:** `BookingForm` posts to `POST /api/bookings`; the admin routes are
+  protected by a signed, HttpOnly session cookie.
+
+### Setup
+
+1. Copy the example env file and fill it in:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Create a project at **https://supabase.com**, run `api/sql/schema.sql` in the SQL
+   Editor, then set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in `.env` (Settings → API
+   Keys). Keep the secret key server-side only.
+
+3. In **Google Auth Platform → Clients**, create an **OAuth 2.0 Client ID** (type *Web
+   application*) and add authorised redirect URIs:
+   - `http://localhost:5173/api/auth/callback`
+   - `https://your-domain.com/api/auth/callback`
+
+4. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS` and a random
+   `SESSION_SECRET` in `.env`.
+
+5. Run `npm run dev` and open `/admin`.
+
+Until Google credentials are configured, a **demo sign-in** is available on `/admin`
+in local development so the dashboard can be exercised end to end. It is disabled
+automatically in production.
+
+### Running
+
+- **Development:** `npm run dev` — Vite serves the site *and* mounts the Express API
+  from `/api` on the same origin (no proxy needed).
+- **Production:** `npm run build` then `npm start` — the standalone server in
+  `api/server.mjs` serves `dist/` and the API, including SPA deep-link fallbacks.
+
+### API
+
+| Method | Route | Access | Purpose |
+| --- | --- | --- | --- |
+| `POST` | `/api/bookings` | public | Create a booking request |
+| `GET` | `/api/bookings` | admin | List/filter bookings (`?status=`, `?q=`) |
+| `GET` | `/api/bookings/:id` | admin | Read one booking |
+| `PATCH` | `/api/bookings/:id` | admin | Update status, notes or details |
+| `DELETE` | `/api/bookings/:id` | admin | Delete a booking |
+| `GET` | `/api/stats` | admin | Dashboard counts |
+| `GET` | `/api/auth/google` | public | Start Google OAuth |
+| `GET` | `/api/auth/callback` | public | OAuth callback, sets session |
+| `GET` | `/api/auth/session` | public | Current user + auth config |
+| `POST` | `/api/auth/logout` | public | Clear the session |
+
+Bookings are stored in **Supabase (Postgres)** through its PostgREST API. Create the table
+with `api/sql/schema.sql`; the store lives in `api/lib/store.mjs` and the fetch-based client
+in `api/lib/supabase.mjs` (works on Node 18+ and Cloudflare Workers).
+
 ## Structure
 
 ```
@@ -29,15 +93,22 @@ src/
   components/   Chrome (nav/footer/layout) · UI primitives · Motion · Media
   content/      All copy + data lives here (see below)
   pages/        Home · Work · Project · Services · About · Contact
-  lib/meta.ts   Per-route <title>/<meta> management
+  pages/admin/  Login · dashboard · booking detail drawer
+  lib/          Per-route meta · admin API client/types
   styles/       Tailwind import, tokens, base styles
+api/
+  app.mjs       Express app: auth, bookings CRUD, stats
+  server.mjs    Standalone production server (serves dist/ + API)
+  lib/          Env, signed sessions, Supabase store/client, rate limiting
+  sql/          Postgres schema (run in the Supabase SQL editor)
 ```
 
 ## Replacing placeholders
 
-- **Photography:** real Sambethi photos live in `public/media/` and are registered in
-  `src/content/gallery.ts` (homepage "Recent frames" grid), plus the hero, About and Services
-  pages. The remaining stock fallbacks resolve through `src/content/images.ts` → `pic(seed, w, h)`.
+- **Photography:** every image comes from `public/media/` — no stock or remote imagery. Reals
+  are registered in `src/content/gallery.ts` (homepage "Recent frames" grid), plus the hero,
+  About and Services pages. Project pages render `cover`/`gallery` only when you add a local file
+  to that project in `src/content/projects.ts`; otherwise they show text only.
 - **Copy & data:** projects (`src/content/projects.ts`), services
   (`src/content/services.ts`), testimonials (`src/content/testimonials.ts`), and studio facts,
   nav and contact details (`src/content/site.ts`).

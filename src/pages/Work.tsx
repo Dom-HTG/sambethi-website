@@ -28,6 +28,7 @@ export default function Work() {
           <ul className="border-t border-line">
             {projects.map((p, i) => {
               const flip = i % 2 === 1;
+              const hasCover = Boolean(p.cover);
               return (
                 <li key={p.slug} className="border-b border-line">
                   <Reveal variant="scale">
@@ -35,20 +36,24 @@ export default function Work() {
                       to={`/work/${p.slug}`}
                       className="group grid items-center gap-6 py-12 md:grid-cols-12 md:gap-8 md:py-16"
                     >
-                      <div className={flip ? "md:order-2 md:col-span-6 md:col-start-7" : "md:col-span-6"}>
-                        <Frame
-                          src={p.cover.src}
-                          alt={`${p.title} — ${p.cover.caption}`}
-                          caption={p.cover.caption}
-                          ratio="aspect-[4/3]"
-                          zoom
-                        />
-                      </div>
+                      {p.cover ? (
+                        <div className={flip ? "md:order-2 md:col-span-6 md:col-start-7" : "md:col-span-6"}>
+                          <Frame
+                            src={p.cover.src}
+                            alt={`${p.title} — ${p.cover.caption}`}
+                            caption={p.cover.caption}
+                            ratio="aspect-[4/3]"
+                            zoom
+                          />
+                        </div>
+                      ) : null}
                       <div
                         className={
-                          flip
-                            ? "md:order-1 md:col-span-4 md:col-start-2"
-                            : "md:col-span-4 md:col-start-8"
+                          !hasCover
+                            ? "md:col-span-10"
+                            : flip
+                              ? "md:order-1 md:col-span-4 md:col-start-2"
+                              : "md:col-span-4 md:col-start-8"
                         }
                       >
                         <p className="serif text-6xl font-light leading-none text-sand" aria-hidden>

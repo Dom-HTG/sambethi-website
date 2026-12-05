@@ -130,6 +130,32 @@ body {
   animation: step-in 0.45s var(--ease-out) both;
 }
 
+/* Admin drawer + overlay entrances. */
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.drawer-in {
+  animation: drawer-in 0.4s var(--ease-drawer) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 0.25s var(--ease-out) both;
+}
+
 /* Stats rule draws in from the left as its block reveals. */
 .stat-rule {
   transform: scaleX(0);
@@ -283,6 +309,8 @@ a:hover .link-draw,
   .marquee-track,
   .stat-rule,
   .scroll-line::after,
+  .drawer-in,
+  .fade-in,
   .eq-bar {
     animation: none !important;
     opacity: 1 !important;
